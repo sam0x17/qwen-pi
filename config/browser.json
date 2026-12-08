@@ -1,0 +1,10 @@
+{
+  "version": "1.0.7",
+  "platform": "darwin-arm64",
+  "url": "https://github.com/lightpanda-io/browser/releases/download/1.0.7/lightpanda-aarch64-macos",
+  "sha256": "5dd68481f143d373bde21e1d7c567b39e36d962ed8acddf95f6992cfceafbbbc",
+  "tools": ["search", "goto", "markdown", "links", "tree", "extract", "evaluate", "click", "fill", "press", "scroll", "waitForSelector", "waitForState"],
+  "timeout_seconds": 60,
+  "v8_max_heap_mb": 512,
+  "http_max_response_bytes": 33554432
+}

@@ -1,0 +1,46 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: cargo package --locked
+      - run: python3 tests/service.py
+      - run: python3 tests/doctor.py
+      - run: python3 tests/browser-wrapper.py
+      - run: python3 tests/test_settings.py
+      - run: python3 tests/test_instances.py
+      - run: python3 tests/test_apply_settings.py
+      - run: python3 tests/test_setup_runtime.py
+      - run: bash tests/setup.sh
+      - run: python3 -m pip install rich==15.0.0 pyyaml==6.0.4
+      - run: python3 tests/test_download_progress.py
+      - run: python3 tests/test_skills.py
+      - name: Install Pi for extension and session checks
+        run: |
+          python3 -m venv "$RUNNER_TEMP/qwen-pi-runtime/venv"
+          "$RUNNER_TEMP/qwen-pi-runtime/venv/bin/python" -m pip install pyyaml==6.0.4
+          npm install --global --prefix "$RUNNER_TEMP/qwen-pi-runtime/tools/pi" --ignore-scripts --no-fund --no-audit "@earendil-works/pi-coding-agent@$(cat config/pi-version.txt)"
+          printf 'QWEN_PI_HOME=%s\n' "$RUNNER_TEMP/qwen-pi-runtime" >> "$GITHUB_ENV"
+      - run: node --test tests/global-settings.mjs tests/skills-native.test.mjs
+      - run: python3 tests/test_browser_settings.py

@@ -1,0 +1,9 @@
+{
+  "repo": "zviratko/Qwen4-35B-A3B-Uncensored-oQ8e-mtp",
+  "revision": "8bc9462d38ad77ac86149115145712cccc5f51d3",
+  "directory": "Qwen4-35B-A3B-Uncensored-oQ8e-mtp",
+  "alias": "local-qwen4",
+  "native_context": 1048576,
+  "omlx_version": "0.8.5",
+  "omlx_wheel": "https://github.com/jundot/omlx/releases/download/v0.8.5/omlx-0.8.5-cp313-cp313-macosx_15_0_universal2.whl"
+}

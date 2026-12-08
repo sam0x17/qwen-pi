@@ -1,0 +1,28 @@
+[package]
+name = "qwen-pi"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+authors = ["sam0x17"]
+description = "Local Qwen agent with Pi, oMLX, web browsing, and automatic model lifecycle management on Apple Silicon"
+license = "MIT"
+repository = "https://github.com/sam0x17/qwen-pi"
+readme = "README.md"
+keywords = ["qwen", "mlx", "local-ai", "agent", "apple-silicon"]
+categories = ["command-line-utilities"]
+publish = false
+include = [
+    "src/*.rs", "build.rs", "pi.sh", "Cargo.toml", "Cargo.lock",
+    "LICENSE", "README.md", "CHANGELOG.md",
+    "scripts/*.py", "scripts/*.sh", "config/*.json", "config/*.txt",
+    "pi/*.ts", "pi/*.mjs", "pi/*.sh", "pi/*.json",
+    "browser/*.py", "browser/*.sh",
+    "tests/*.py", "tests/*.sh", "tests/*.mjs", "docs/*.md",
+]
+
+[dependencies]
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1

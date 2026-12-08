@@ -1,0 +1,12 @@
+/target/
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.env
+*.log
+/runtime/
+/models/
+node_modules/
+*.safetensors
+*.gguf

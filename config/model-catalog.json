@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "qwen4-abliterated",
+      "name": "Qwen4 35B A3B Uncensored (8-bit)",
+      "repo": "zviratko/Qwen4-35B-A3B-Uncensored-oQ8e-mtp",
+      "revision": "8bc9462d38ad77ac86149115145712cccc5f51d3",
+      "directory": "Qwen4-35B-A3B-Uncensored-oQ8e-mtp",
+      "alias": "local-qwen4",
+      "native_context": 1048576,
+      "resident_memory_gib": 58
+    },
+    {
+      "id": "qwen4-standard",
+      "name": "Qwen4 35B A3B Standard (8-bit)",
+      "repo": "mlx-community/Qwen4-35B-A3B-oQ8e-mtp",
+      "revision": "a6ecad024f2202ba0f0969d5f98d2e4498494619",
+      "directory": "Qwen4-35B-A3B-oQ8e-mtp",
+      "alias": "local-qwen4",
+      "native_context": 1048576,
+      "resident_memory_gib": 58,
+      "download_bytes": 62059354716
+    }
+  ]
+}

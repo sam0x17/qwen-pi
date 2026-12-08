@@ -1,0 +1,10 @@
+{
+  "server": {"host": "127.0.0.1", "port": 8000, "log_level": "info"},
+  "scheduler": {"max_concurrent_requests": 1, "prefill_priority": "context"},
+  "memory": {"prefill_memory_guard": true, "memory_guard_tier": "aggressive"},
+  "idle_timeout": {"idle_timeout_seconds": 900},
+  "cache": {"enabled": true, "hot_cache_max_size": "0", "ssd_cache_max_size": "64GB"},
+  "auth": {"skip_api_key_verification": true},
+  "huggingface": {"hf_cache_enabled": false},
+  "sampling": {"max_context_window": 1048576, "max_tokens": 32768}
+}
