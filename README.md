@@ -42,6 +42,8 @@ qwen-pi -- --help
 
 In Pi, `/settings` opens the shared Qwen configuration and `/pi-settings` opens Pi's appearance and session preferences. `/thinking xhigh` selects maximum supported reasoning, and `/compact` summarizes the conversation immediately. High reasoning is the default. Setup preserves your chosen thinking level on subsequent runs.
 
+Use `/rename My project` to name the current chat, or `/rename` to open a name prompt. The saved name appears in `/resume`; renaming preserves the conversation history.
+
 Conversations are saved automatically. `/resume` opens the session picker, including conversations closed in an earlier Pi process. From the shell:
 
 ```sh

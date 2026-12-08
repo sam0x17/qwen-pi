@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Add `/rename <name>` and an interactive `/rename` prompt for the current chat. Saved names appear in `/resume`.
+
 ## 0.1.0
 
 - Install the complete local Qwen setup with `qwen-pi setup`.

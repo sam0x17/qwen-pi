@@ -231,6 +231,27 @@ async function showSettings(pi: ExtensionAPI, ctx: ExtensionCommandContext) {
 }
 
 export default function (pi: ExtensionAPI) {
+  pi.registerCommand("rename", {
+    description: "Rename the current chat",
+    handler: async (args, ctx) => {
+      let name = args.trim();
+      if (!name) {
+        if (!ctx.hasUI) {
+          ctx.ui.notify("Usage: /rename <chat name>", "info");
+          return;
+        }
+        const entered = await ctx.ui.input("Rename this chat", pi.getSessionName() || "");
+        if (entered === undefined) return;
+        name = entered.trim();
+      }
+      if (!name) {
+        ctx.ui.notify("Enter a nonempty chat name.", "warning");
+        return;
+      }
+      pi.setSessionName(name);
+      ctx.ui.notify(`Chat renamed to ${pi.getSessionName() || name}`, "info");
+    },
+  });
   pi.registerCommand("qwen-settings", {
     description: "Shared Qwen model, memory, browser, prompt, and skill settings",
     handler: async (_args, ctx) => showSettings(pi, ctx),

@@ -18,6 +18,8 @@ while ((await readFile(path.join(packageRoot, 'package.json'), 'utf8').then(JSON
   packageRoot = parent;
 }
 const { loadExtensions } = await import(pathToFileURL(path.join(packageRoot, 'dist/core/extensions/loader.js')));
+const { SessionManager } = await import(pathToFileURL(path.join(packageRoot, 'dist/core/session-manager.js')));
+const { AgentSession } = await import(pathToFileURL(path.join(packageRoot, 'dist/core/agent-session.js')));
 const temporary = await mkdtemp(path.join(os.tmpdir(), 'qwen settings ü '));
 const oldEnvironment = Object.fromEntries(['QWEN_PI_APP_DIR', 'QWEN_PI_CONFIG_HOME'].map((key) => [key, process.env[key]]));
 process.env.QWEN_PI_APP_DIR = root;
@@ -53,6 +55,36 @@ function context(overrides = {}) {
     notices, ...overrides,
   };
 }
+
+test('rename persists in the session picker without changing chat history', async () => {
+  const storage = path.join(temporary, 'rename-sessions');
+  const manager = SessionManager.create(temporary, storage);
+  manager.appendMessage({ role: 'user', content: 'Preserve this conversation.', timestamp: Date.now() });
+  const before = manager.buildSessionContext();
+  const events = [];
+  const nativeSession = { sessionManager: manager, _emit: (event) => events.push(event),
+    _extensionRunner: { emit: async () => {} } };
+  loaded.runtime.setSessionName = (name) => AgentSession.prototype.setSessionName.call(nativeSession, name);
+  loaded.runtime.getSessionName = () => manager.getSessionName();
+  const command = extension.commands.get('rename');
+  const ctx = context();
+  await command.handler('  Project café  ', ctx);
+  assert.equal(manager.getSessionName(), 'Project café');
+  assert.deepEqual(events.at(-1), { type: 'session_info_changed', name: 'Project café' });
+  assert.deepEqual(manager.buildSessionContext(), before);
+  assert.equal(SessionManager.open(manager.getSessionFile(), storage).getSessionName(), 'Project café');
+  assert.equal((await SessionManager.list(temporary, storage))[0].name, 'Project café');
+  ctx.ui.input = async (_title, current) => { assert.equal(current, 'Project café'); return 'Updated title'; };
+  await command.handler('', ctx);
+  assert.equal(manager.getSessionName(), 'Updated title');
+  for (const input of [undefined, '   ']) {
+    ctx.ui.input = async () => input;
+    await command.handler('', ctx);
+    assert.equal(manager.getSessionName(), 'Updated title');
+  }
+  await command.handler('', context({ hasUI: false }));
+  assert.equal(manager.getSessionName(), 'Updated title');
+});
 
 test('editor routes settings with the configured submit key and preserves other input', async () => {
   let text = '', currentFactory, installations = 0;
